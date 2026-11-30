@@ -38,7 +38,19 @@ Models are scored on the held-out test period, in real US dollars (predictions a
 | Naive ("tomorrow = today") | 0.80 | 1.24 |
 | LSTM (60-day window) | 1.38 | 1.79 |
 
-**Reading the result.** The LSTM tracks the real price curve closely (see the prediction plot in the notebook), with an average error under $2 on a stock trading near $100. It does **not** beat the naive baseline, and that is the expected outcome: daily stock prices behave almost like a random walk, so the previous day's price is already a very strong predictor and a simple model rarely improves on it. The exercise still demonstrates the point of an LSTM: the cell state carries information across the 60-day window, something a feedforward network treating each day independently could not do. Beating the naive baseline on prices would need extra signals (volume, other tickers, news) rather than price history alone.
+![Apple daily closing price](images/price_history.png)
+
+*Figure 1. The full price series. The upward drift and the day-to-day wandering are what make this a hard, near-random-walk target.*
+
+![Actual vs naive baseline on the test period](images/baseline_vs_actual.png)
+
+*Figure 2. On the test period, the naive "tomorrow = today" line sits almost on top of the actual prices, which is why it is such a strong baseline to beat.*
+
+**LSTM prediction plot.** The notebook's last cell draws the LSTM prediction against the actual price on the test period. After you run the notebook in Colab (Runtime > Run all), right-click that plot and save it as `images/lstm_prediction.png` in this repo, then add this line under Figure 2 to show it here:
+
+`![LSTM prediction vs actual](images/lstm_prediction.png)`
+
+**Reading the result.** The LSTM tracks the real price curve closely (that last plot), with an average error under $2 on a stock trading near $100. It does **not** beat the naive baseline, and that is the expected outcome: daily stock prices behave almost like a random walk, so the previous day's price is already a very strong predictor (Figure 2) and a simple model rarely improves on it. The exercise still demonstrates the point of an LSTM: the cell state carries information across the 60-day window, something a feedforward network treating each day independently could not do. Beating the naive baseline on prices would need extra signals (volume, other tickers, news) rather than price history alone.
 
 *(Numbers are from a 50-epoch run with seed 42; a re-run may differ slightly.)*
 
